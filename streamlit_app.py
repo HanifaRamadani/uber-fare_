@@ -117,26 +117,3 @@ if hitung:
 else:
     st.caption("Hasil estimasi akan ditampilkan di sini setelah tombol ditekan.")
 
-st.divider()
-
-# ---------------------------------------------------------------- Catatan model
-with st.expander("Catatan metodologi dan keterbatasan"):
-    def angka(x):
-        return f"{int(x):,}" if x is not None else "-"
-
-    rincian = pd.DataFrame({"Nilai": [
-        "Regresi (menebak nilai tarif dalam USD)",
-        meta["model_name"],
-        f"{angka(meta.get('n_train'))} perjalanan latih, {angka(meta.get('n_test'))} perjalanan uji",
-        f"{metrics['R2']:.3f}",
-        f"${metrics['MAE']:.2f}",
-        f"${metrics['RMSE']:.2f}",
-    ]}, index=["Jenis masalah", "Model", "Data", "R² (data uji)", "MAE (data uji)", "RMSE (data uji)"])
-    st.table(rincian)
-    st.markdown(
-        "**Keterbatasan**\n\n"
-        "- Model dilatih dari data perjalanan tahun 2009–2015, sehingga tarif saat ini dapat berbeda.\n"
-        "- Estimasi tidak memperhitungkan kemacetan, tol, rute aktual, maupun lonjakan harga.\n"
-        "- Hanya berlaku untuk wilayah New York City.\n"
-        "- Waktu yang diisi dianggap waktu setempat New York. Aplikasi ini tidak memiliki sistem login."
-    )
