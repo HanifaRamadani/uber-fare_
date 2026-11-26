@@ -68,8 +68,6 @@ def location_input(title, key, default_place):
 
 # ---------------------------------------------------------------- Judul
 st.title("Estimasi Tarif Perjalanan Uber di New York City")
-st.caption(f"Model regresi {meta['model_name']} · R² {metrics['R2']:.3f} · "
-           f"rata-rata selisih (MAE) ${metrics['MAE']:.2f} pada data uji")
 st.write("Masukkan rute, waktu, dan jumlah penumpang untuk memperoleh estimasi tarif dalam dolar AS (USD).")
 st.divider()
 
